@@ -22,6 +22,18 @@
 body {
   font-family: 'Open Sans', sans-serif;
 }
+.font-open,
+.font-open * {
+  font-family: 'Open Sans', sans-serif !important;
+}
+.font-open p,
+.font-open h6,
+.font-open label,
+.font-open span {
+  text-transform: none !important;
+}
+
+
 .fixed-plugin .button-container .github-btn {
   display: inline-block;
   font-size: 14px;
@@ -825,19 +837,19 @@ body {
   display: block;
   width: 100%;
 }
+     .login-wrapper {
+  background-color: #f8fbff;
+  min-height: 100vh;
+}
+
+/* Default layout */
 .login-container {
-  /* Container */ /* Auto layout */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0px 32px;
-  width: 720px;
-  height: 960px; /* Inside auto layout */
-  flex: none;
-  order: 0;
-  align-self: stretch;
-  flex-grow: 1;
+  padding: 40px 32px;
+  min-height: 100vh;
 }
 
 .image-section {
@@ -846,108 +858,186 @@ body {
   background-position: center;
   height: 100vh;
 }
+
 .login-logo {
   background-image: url("/src/assets/img/login_logo.png");
   background-repeat: no-repeat;
   width: 148px;
   height: 41px;
-  flex: none;
-  order: 0;
-  flex-grow: 0;
 }
-.login-intro-text {
-}
-.login-intro-text > h2 {
-  /* Text */
 
-  width: 360px;
-  height: 38px;
-
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 38px;
-  /* identical to box height, or 127% */
-  text-align: center;
-
-  color: #0f172a;
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  align-self: stretch;
-  flex-grow: 0;
-}
-.login-intro-text > p {
-  /* Text */
-
-  /* Supporting text */
-
-  width: 360px;
-  height: 24px;
-
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height, or 150% */
-  text-align: center;
-
-  color: #64748b;
-
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  align-self: stretch;
-  flex-grow: 0;
-}
 .loginform {
   width: 50%;
-  margin: auto;
+  min-width: 300px;
 }
+
+.loginform button {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+/* Admin/Trader Toggle Buttons */
+/* Connected Toggle Group */
+.loginform .toggle-group {
+  display: flex;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden; /* makes them appear as one connected piece */
+}
+
+/* Shared styles for both buttons */
+.loginform .account-toggle-btn {
+  background-color: #f8fafc !important; /* inactive color */
+  border: 1px solid #e2e8f0 !important;
+  color: #000 !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 0 !important;
+}
+
+/* Active button color */
+.loginform .account-toggle-btn.active {
+  background-color: #e2e8f0 !important; /* active color */
+  border-color: #e2e8f0 !important;
+  color: #000 !important;
+}
+
+/* Remove border gap between buttons */
+.loginform .account-toggle-btn + .account-toggle-btn {
+  border-left: none !important;
+}
+
+/* Add rounded corners to first & last buttons for smooth edges */
+.loginform .account-toggle-btn:first-child {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+}
+
+.loginform .account-toggle-btn:last-child {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+/* Sign in button remains yellow */
+.loginform .login-btn-submit {
+  background-color: #cba640 !important;
+  border-color: #cba640 !important;
+  color: white !important;
+  border-radius: 8px !important;
+}
+
+.direction {
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.login-intro-text > h2 {
+  font-family: "Open Sans";
+  font-weight: 600;
+  font-size: 30px;
+  text-align: center;
+  color: #0f172a;
+}
+
+.login-intro-text > p {
+  font-family: "Open Sans";
+  font-weight: 400;
+  font-size: 16px;
+  text-align: center;
+  color: #64748b;
+}
+
 .center {
   display: flex;
   justify-content: center;
   margin-left: 10px;
   margin-top: 10px;
 }
+
 .img-logo {
   display: flex;
   margin: auto;
-  margin-top: 50px;
 }
+
 .login-text-2 {
   font-family: "Open Sans";
-  font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-  /* text-align: center; */
   color: #64748b;
 }
+
 .forgot-password {
   display: flex;
   justify-content: end;
   margin-top: 5px;
 }
+
 .login-btn-submit {
-  box-sizing: border-box;
   display: flex;
-  flex-direction: row;
   justify-content: center;
   align-items: center;
   padding: 10px 18px;
-  gap: 8px;
   width: 100%;
   color: black;
   margin-top: 10px;
   height: 44px;
   background: #cba640;
   border: 1px solid #cba640;
-  box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
   border-radius: 8px;
+  box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+/* ✅ RESPONSIVE FIXES */
+@media (max-width: 992px) {
+  .loginform {
+    width: 70%;
+  }
+}
+
+@media (max-width: 768px) {
+  .loginform {
+    width: 90%;
+  }
+
+  .login-text-2,
+  .login-intro-text > p {
+    font-size: 14px;
+  }
+
+  .login-intro-text > h2 {
+    font-size: 24px;
+  }
+
+  .image-section {
+    order: 2; /* 👇 Move image below form */
+   margin-top: -4rem;
+  }
+
+  .login-container {
+    padding: 20px;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .loginform {
+    width: 100%;
+  }
+
+  .login-text-2,
+  .login-intro-text > p {
+    font-size: 13px;
+  }
+
+  .login-intro-text > h2 {
+    font-size: 20px;
+  }
+
+  .login-btn-submit {
+    font-size: 14px;
+    height: 40px;
+  }
 }
 .userintrotext {
   /* Text */
@@ -1119,3 +1209,4 @@ body {
   align-self: stretch;
   flex-grow: 0;
 }
+/* create trader account CSS */

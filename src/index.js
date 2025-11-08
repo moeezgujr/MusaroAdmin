@@ -1,13 +1,12 @@
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import "bootstrap/dist/css/bootstrap.min.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
-
 import { BrowserRouter, Route, Switch, Redirect } from "react-router-dom";
-
-import "bootstrap/dist/css/bootstrap.min.css";
 import "./assets/css/animate.min.css";
 import "./assets/scss/light-bootstrap-dashboard-react.scss?v=2.0.0";
 import "./assets/css/demo.css";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AdminLayout from "layouts/Admin.js";
@@ -21,7 +20,9 @@ import AccountDeletion from "views/AccountDelete/AccountDeletion";
 import PrivacyPolicyApp from "views/PrivacyPolicyApp/PrivacyPolicyApp";
 import PrivacyPolicyAppArabic from "views/PrivacyPolicyAppArabic/PrivacyPolicyAppArabic";
 import MusaroAppRedirect from "views/MusaroRedirect/MusaroRedirect";
-
+import CreateTraderAccount from "components/CreateTrader/CreateTraderAccount";
+import OtpVerification from "components/CreateTrader/OtpVerification";
+import CampaignMain from "components/Campaigns/CreateMain";
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 const isTokenValid = () => {
@@ -79,6 +80,19 @@ root.render(
           path="/forgetpassword"
           render={(props) => <Forget {...props} />}
         />
+        <Route
+  path="/createtrader"
+  render={(props) => <CreateTraderAccount {...props} />}
+/>
+  <Route
+  path="/verification"
+  render={(props) => <OtpVerification {...props} />}
+/>
+
+  <Route
+  path="/campaignmain"
+  render={(props) => <CampaignMain {...props} />}
+/>
         <Route
           path="/admin"
           render={(props) =>
