@@ -2,14 +2,23 @@ import { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { FaMapMarkerAlt } from "react-icons/fa";
 
-export default function TargetingAndKeywords({ onDataChange }) {
-  // start empty, no dummy data
-  const [keywords, setKeywords] = useState([]);
-  const [cities, setCities] = useState([]);
-  const [ages, setAges] = useState([]);
-  const [gender, setGender] = useState("All");
-  const [interests, setInterests] = useState([]);
-  const [country] = useState("Saudi Arabia"); // ✅ fixed country (not editable)
+export default function TargetingAndKeywords({ onDataChange, formData = {} }) {
+  // ✅ Initialize with formData if provided (for edit mode)
+  const [keywords, setKeywords] = useState(formData.keywords || []);
+  const [cities, setCities] = useState(formData.cities || []);
+  const [ages, setAges] = useState(formData.ages || []);
+  const [gender, setGender] = useState(formData.gender || "ALL");
+  const [interests, setInterests] = useState(formData.interests || []);
+  const [country] = useState(formData.country || "Saudi Arabia"); // ✅ fixed country (not editable)
+
+  // ✅ Update state when formData changes (for edit mode)
+  useEffect(() => {
+    if (formData.keywords) setKeywords(formData.keywords);
+    if (formData.cities) setCities(formData.cities);
+    if (formData.ages) setAges(formData.ages);
+    if (formData.gender) setGender(formData.gender);
+    if (formData.interests) setInterests(formData.interests);
+  }, [formData]);
 
   const inputStyle = {
     backgroundColor: "#fff",
@@ -201,9 +210,9 @@ export default function TargetingAndKeywords({ onDataChange }) {
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
               >
-                <option>All</option>
-                <option>Male</option>
-                <option>Female</option>
+                <option value="ALL">All</option>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
               </select>
             </div>
           </div>

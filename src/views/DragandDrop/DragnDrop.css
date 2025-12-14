@@ -11,24 +11,20 @@
     color: #333;
   }
   
-  .list {
-    border: 2px dashed #ccc;
-    padding: 10px;
-    border-radius: 8px;
-    background-color: #f9f9f9;
-  }
-  
-  .list-item {
-    padding: 10px 15px;
-    margin: 5px 0;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    cursor: grab;
-    transition: transform 0.2s;
-  }
-  
-  .list-item:hover {
+.list {
+  border: 2px dashed #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: rgb(248, 250, 252);
+}.list-item {
+  padding: 10px 15px;
+  margin: 5px 0;
+  background-color: rgb(248, 250, 252);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: grab;
+  transition: transform 0.2s;
+}  .list-item:hover {
     background-color: #f0f8ff;
     transform: scale(1.02);
   }

@@ -138,7 +138,7 @@ const ProfessionFormComponent = ({ goBack }) => {
                 <input
                   type="text"
                   className="profession-input-title-2"
-                  style={{width:'550px'}}
+                  style={{maxWidth:'550px', width:'100%'}}
                   id="title-arabic"
                   dir="rtl"
                   value={titleArabic}

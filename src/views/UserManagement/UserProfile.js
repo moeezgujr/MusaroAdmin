@@ -176,7 +176,7 @@ const User = ({ goBack }) => {
                 required
               />
             </div>
-            <div className="form-group" style={{width:'609px'}}>
+            <div className="form-group" style={{maxWidth:'609px', width:'100%'}}>
               <label htmlFor="mobile">Mobile#*</label>
               <MobileNumberInput onChange={(v)=>{setMobile(v)}} val={mobile}/>
               {/* <input
@@ -229,7 +229,7 @@ const User = ({ goBack }) => {
 
             <div
               className="d-flex justify-content-between"
-              style={{ width: "610px" }}
+              style={{ maxWidth: "610px", width: "100%" }}
             >
               <p className="permission-heading">Permissions</p>{" "}
               <div>
@@ -334,8 +334,9 @@ const User = ({ goBack }) => {
 const colourStyles = {
   control: (styles) => ({
     ...styles,
-    backgroundColor: "white",
-    width: "610px",
+    backgroundColor: "rgb(248, 250, 252)",
+    maxWidth: "610px",
+    width: "100%",
     height: "45px",
   }),
 };

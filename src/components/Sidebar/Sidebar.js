@@ -1,22 +1,5 @@
-/*!
-
-=========================================================
-* Light Bootstrap Dashboard React - v2.0.1
-=========================================================
-
-* Product Page: https://www.creative-tim.com/product/light-bootstrap-dashboard-react
-* Copyright 2022 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://github.com/creativetimofficial/light-bootstrap-dashboard-react/blob/master/LICENSE.md)
-
-* Coded by Creative Tim
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
-import React from "react";
-import { useLocation, NavLink } from "react-router-dom";
+import React, { useEffect } from "react";
+import { useLocation, NavLink, useHistory } from "react-router-dom";
 
 import { Nav } from "react-bootstrap";
 
@@ -33,79 +16,138 @@ import { ReactComponent as SupportIcon } from "../../assets/img/supporticon.svg"
 import { ReactComponent as SettingIcon } from "../../assets/img/settingicon.svg";
 
 function Sidebar({ color, image, routes }) {
+  const history = useHistory();
   const location = useLocation();
   const activeRoute = (routeName) => {
     return location.pathname.indexOf(routeName) > -1 ? "active" : "";
   };
-  const userPermissions = JSON.parse(localStorage.getItem("userData"))?.data?.user?.permissions || [];
-  return (
-    <div className="sidebar" data-image={image} data-color={color}>
-      <div className="sidebar-background" />
-      <div className="sidebar-wrapper">
-        {/* <div className="logo d-flex align-items-center justify-content-start">
-          <a
-            href="https://www.creative-tim.com?ref=lbd-sidebar"
-            className="simple-text logo-mini mx-1"
-      >*/}
-        {/* <div className="logo-img">  */}
-        <img
-          src={require("assets/img/logosidebar.png")}
-          alt="..."
-          className="_logo"
-        />
-        {/* </div> */}
+  
+  const userData = JSON.parse(localStorage.getItem("userData") || "{}");
+  const userPermissions = userData?.data?.user?.permissions || [];
+  const accountType = userData?.accountType || "admin";
+  
+  // Define trader-specific permissions
+  const traderPermissions = ["TraderDashboard", "TraderAnalytics", "TraderCampaigns"];
 
-        <Nav>
-          {routes.map((prop, key) => {
-            if (!prop.redirect && !prop.isNotAvailable && (!prop.key ||userPermissions.includes(prop.key)))
-              return (
-                <li
-                  className={
-                    prop.upgrade
-                      ? "active active-pro"
-                      : activeRoute(prop.layout + prop.path)
-                  }
-                  key={key}
-                >
-                  <NavLink
-                    to={prop.layout + prop.path}
-                    className="nav-link"
-                    activeClassName="active"
+  const handleLogout = () => {
+    localStorage.removeItem("userData");
+    history.push("/");
+  };
+  
+  // Filter routes based on account type
+  const getFilteredRoutes = () => {
+    if (accountType === "trader") {
+      return routes.filter(route => 
+        traderPermissions.includes(route.key) || !route.key
+      );
+    }
+    return routes;
+  };
+
+  return (
+    <div 
+      className="sidebar" 
+      style={{ 
+        background: 'white', 
+        borderRight: '1px solid #eee'
+      }} 
+      data-image={image} 
+      data-color={color}
+    >
+      <div className="sidebar-background" style={{ background: 'white' }} />
+      <div style={{ background: 'white', width:'100%', display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden', position: 'relative' }} className="sidebar-wrapper">
+        <div className="logo d-flex align-items-center justify-content-center">
+    
+            <div className="logo-img">
+              <img src={require("assets/img/musarologowhite.jpg")} alt="logo" />
+            </div>
+        </div>
+
+        <div style={{ flex: 1, overflowY: 'auto' }}>
+          <Nav>
+            {getFilteredRoutes().map((prop, key) => {
+              if (!prop.redirect && !prop.isNotAvailable && (!prop.key || userPermissions.includes(prop.key) || (accountType === "trader" && traderPermissions.includes(prop.key)))) {
+                const isActive = activeRoute(prop.layout + prop.path) === "active";
+                return (
+                  <li
+                    style={{ color: 'black' }}
+                    className={
+                      prop.upgrade
+                        ? "active active-pro"
+                        : activeRoute(prop.layout + prop.path)
+                    }
+                    key={key}
                   >
-                    {prop.icon === "dashboard" && (
-                      <Dashboardicon className="mr-2" />
-                    )}
-                     {prop.icon === "user" && (
-                      <UserSidebaricon className="mr-2" />
-                    )}
-                     {prop.icon === "content" && (
-                      <ContentIcon className="mr-2" />
-                    )}
-                     {prop.icon === "anaylticsreporting" && (
-                      <AnalyticsIcon className="mr-2" />
-                    )}
-                       {prop.icon === "customer" && (
-                      <UserIcon className="mr-2" />
-                    )}
+                    <NavLink
+                      to={prop.layout + prop.path}
+                      style={{ 
+                        color: isActive ? '#D4A756' : 'black',
+                        backgroundColor: isActive ? '#FFF8E7' : 'transparent',
+                        borderRadius: '8px',
+                        margin: '4px 8px',
+                        padding: '10px 16px'
+                      }}
+                      className="nav-link"
+                      activeClassName="active"
+                    >
+                      {prop.icon === "dashboard" && (
+                        <Dashboardicon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      {prop.icon === "user" && (
+                        <UserSidebaricon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      {prop.icon === "content" && (
+                        <ContentIcon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      {prop.icon === "anaylticsreporting" && (
+                        <AnalyticsIcon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      {prop.icon === "customer" && (
+                        <UserIcon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
                       {prop.icon === "subscriptions" && (
-                      <SubscriptionIcon className="mr-2" />
-                    )}
-                     {prop.icon === "revenuereport" && (
-                      <ReportIcon className="mr-2" />
-                    )}
-                     {prop.icon === "settings" && (
-                      <SettingIcon className="mr-2" />
-                    )}
+                        <SubscriptionIcon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      {prop.icon === "revenuereport" && (
+                        <ReportIcon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      {prop.icon === "settings" && (
+                        <SettingIcon style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
                       {prop.icon === "support" && (
-                      <SupportIcon className="mr-2" />
-                    )}
-                    <p>{prop.name}</p>
-                  </NavLink>
-                </li>
-              );
-            return null;
-          })}
-        </Nav>
+                        <SupportIcon  style={{ color: isActive ? '#D4A756' : 'black' }} className="mr-2" />
+                      )}
+                      <p style={{ color: isActive ? '#D4A756' : 'black', margin: 0 }}
+                      >{prop.name}</p>
+                    </NavLink>
+                  </li>
+                );
+              }
+              return null;
+            })}
+          </Nav>
+        </div>
+        <Nav
+  style={{
+    position:'absolute',
+    bottom: '0',
+    left: '0',
+    right: '0',
+    padding: '5px',
+    borderTop: "1px solid #eee",
+  }}
+>
+  <li
+    className="nav-item"
+    onClick={handleLogout}
+    style={{ cursor: "pointer", width: "100%" }}
+  >
+    <a className="nav-link" style={{ display: "flex", alignItems: "center" }}>
+      <i className="nc-icon nc-button-power mr-2" style={{ color: "black" }} />
+      <p style={{ color: "black", margin: 0 }}>Logout</p>
+    </a>
+  </li>
+</Nav>
       </div>
     </div>
   );

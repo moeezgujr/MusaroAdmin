@@ -10,60 +10,47 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 48px 32px;
-  gap: 32px;
-  width: 590px;
-  height: 340px;
+  padding: 32px 24px;
+  gap: 24px;
+  max-width: 590px;
+  width: 100%;
   background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: Add shadow */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   margin: auto;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   position: absolute;
-  /* width: 800px; */
-  /* height: 100px; */
-  /* background-color: green; */
-
 }
 .password-heading {
-  /* Text */
   margin-bottom: 0;
-  width: 526px;
-  height: 20px;
-
+  max-width: 526px;
+  width: 100%;
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 600;
-  font-size: 30px;
-  /* identical to box height, or 127% */
+  font-size: 24px;
   text-align: center;
-
   color: #0f172a;
-
-  /* Inside auto layout */
   flex: none;
   order: 0;
   align-self: stretch;
   flex-grow: 0;
 }
 .password-subheading {
-  margin-top: 25px;
-  margin-bottom: 30px;
-  width: 526px;
-  height: 24px;
+  margin-top: 16px;
+  margin-bottom: 20px;
+  max-width: 526px;
+  width: 100%;
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   text-align: center;
-
   color: #64748b;
-
-  /* Inside auto layout */
   flex: none;
   order: 1;
   align-self: stretch;

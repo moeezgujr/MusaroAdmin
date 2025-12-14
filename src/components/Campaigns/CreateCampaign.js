@@ -1,4 +1,6 @@
 import React, { useState, useCallback } from "react";
+import { useHistory } from "react-router-dom";
+import { toast } from "react-toastify";
 import CampaignLayout from "./CampaignLayout";
 import AddFormatBusinessInfo from "./AddFormatBusinessInfo";
 import TargetingAndKeywords from "./TargetingAndKeywords";
@@ -6,10 +8,13 @@ import Budget2 from "../ProductInReelsForm/budget2";
 import BudgetAndBidding from "./BudgetAndBidding";
 import AdContent from "./AdContent";
 import PaymentMethod from "./PaymentMethod";
+import { createCampaign } from "../../Apis/Campaign";
 
 export default function CreateCampaign() {
+  const history = useHistory();
   const [activeTab, setActiveTab] = useState(0);
   const [selectedType, setSelectedType] = useState("reel-overlay");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     step1: {}, // Ad Format & Business Info
     step2: {}, // Targeting & Keywords
@@ -55,12 +60,49 @@ export default function CreateCampaign() {
 
   const totalSteps = tabs.length;
 
+  // Submit campaign to API
+  const handleSubmitCampaign = async () => {
+    try {
+      setIsSubmitting(true);
+      
+      // Prepare the campaign data according to API format
+      const campaignPayload = {
+        step1: formData.step1,
+        step2: formData.step2,
+        step3: formData.step3,
+        step4: formData.step4,
+        step5: formData.step5,
+      };
+
+      console.log("📤 Submitting Campaign Data:", campaignPayload);
+
+      const response = await createCampaign(campaignPayload);
+
+      if (response && !response.error) {
+        toast.success("Campaign created successfully!");
+        
+        // Redirect to campaigns list or dashboard after 1.5 seconds
+        setTimeout(() => {
+          history.push("/admin/traderdashboard");
+        }, 1500);
+      } else {
+        toast.error(response.error || response.message || "Failed to create campaign");
+      }
+    } catch (error) {
+      console.error("Error creating campaign:", error);
+      toast.error("Failed to create campaign. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   // Navigation handlers
   const handleNext = () => {
     if (activeTab < totalSteps - 1) {
       setActiveTab((prev) => prev + 1);
     } else {
-      console.log("✅ Final Campaign Data:", formData);
+      // Last step - submit campaign
+      handleSubmitCampaign();
     }
   };
 
@@ -113,7 +155,8 @@ export default function CreateCampaign() {
       onBack={handleBack}
       totalSteps={totalSteps}
       tabs={tabs}
-      formData={formData} // optional: can pass to layout if needed
+      formData={formData}
+      isSubmitting={isSubmitting}
     >
       {renderStep()}
     </CampaignLayout>

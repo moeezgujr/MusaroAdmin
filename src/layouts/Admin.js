@@ -16,7 +16,7 @@
 
 */
 import React from "react";
-import { useLocation, Route, Switch } from "react-router-dom";
+import { useLocation, Route, Switch, Redirect } from "react-router-dom";
 
 import AdminNavbar from "components/Navbars/AdminNavbar";
 import Footer from "components/Footer/Footer";
@@ -33,6 +33,10 @@ function Admin() {
   const [hasImage, setHasImage] = React.useState(true);
   const location = useLocation();
   const mainPanel = React.useRef(null);
+  
+  const userData = JSON.parse(localStorage.getItem("userData") || "{}");
+  const accountType = userData?.accountType || "admin";
+  
   const getRoutes = (routes) => {
     return routes.map((prop, key) => {
       if (prop.layout === "/admin") {
@@ -67,8 +71,13 @@ function Admin() {
         <Sidebar color={color} image={hasImage ? image : ""} routes={routes} />
         <div className="main-panel" ref={mainPanel}>
           <AdminNavbar />
-          <div className="content" style={{backgroundColor:'white'}}>
-            <Switch>{getRoutes(routes)}</Switch>
+          <div className="content" style={{backgroundColor:'rgb(248, 250, 252)'}}>
+            <Switch>
+              {accountType === "trader" && location.pathname === "/admin/dashboard" && (
+                <Redirect to="/admin/traderdashboard" />
+              )}
+              {getRoutes(routes)}
+            </Switch>
           </div>
           {/* <Footer /> */}
         </div>

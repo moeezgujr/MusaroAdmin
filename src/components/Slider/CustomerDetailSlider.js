@@ -15,7 +15,7 @@ const Container = styled.div`
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #f0f0f0;
+  background-color: rgb(248, 250, 252);
 `;
 
 const FullScreenWrapper = styled.div`
@@ -37,7 +37,7 @@ const SliderWrapper = styled.div`
   left: 17%; /* Leave space from the left */
   width: 82%; /* Cover 3 quarters of the screen width */
   height: 80%; /* Cover 3 quarters of the screen height */
-  background-color: #fff;
+  background-color: rgb(248, 250, 252);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   border-radius: 20px 20px 0 0; /* Rounded corners at the top */
 `;

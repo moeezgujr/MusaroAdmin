@@ -74,7 +74,7 @@ const CustomerFormComponent = ({ goBack }) => {
               <button
                 onClick={handleSubmit}
                 className="addaccountBtn"
-                style={{ width: "200px" }}
+                style={{ maxWidth: "200px", width: "100%" }}
               >
                 {"Delete Account"}
               </button>

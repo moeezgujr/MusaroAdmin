@@ -16,6 +16,7 @@
 
 */
 import Dashboard from "views/Dashboard.js";
+import TraderDashboard from "views/TraderDashboard.js";
 import UserProfile from "views/UserManagement/UserProfile";
 import TableList from "views/TableList.js";
 import Typography from "views/Typography.js";
@@ -37,6 +38,9 @@ import Setting from "views/Settings/Setting";
 import Support from "views/Support/Support";
 import CustomerFormComponent from "views/CustomerManagement/CustomerDetails";
 import Provider from "views/ServiceProvider/Provider";
+import CampaignList from "views/Campaigns/CampaignList";
+import CampaignView from "views/Campaigns/CampaignView";
+import CampaignEdit from "views/Campaigns/CampaignEdit";
 
 const dashboardRoutes = [
   {
@@ -45,6 +49,16 @@ const dashboardRoutes = [
     icon: "dashboard",
     component: Dashboard,
     layout: "/admin",
+    key: "AdminDashboard",
+  },
+
+  {
+    path: "/traderdashboard",
+    name: "Dashboard",
+    icon: "dashboard",
+    component: TraderDashboard,
+    layout: "/admin",
+    key: "TraderDashboard",
   },
 
   {
@@ -142,6 +156,37 @@ const dashboardRoutes = [
     component: AnalyticsReport,
     layout: "/admin",
     key: "Analytics",
+  },
+  {
+    path: "/analytics",
+    name: "Analytics",
+    icon: "anaylticsreporting",
+    component: AnalyticsReport,
+    layout: "/admin",
+    key: "TraderAnalytics",
+    isNotAvailable: true,
+  },
+  {
+    path: "/campaigns",
+    name: "Campaigns",
+    icon: "anaylticsreporting",
+    component: CampaignList,
+    layout: "/admin",
+    key: "TraderCampaigns",
+  },
+  {
+    path: "/campaign-view/:id",
+    name: "View Campaign",
+    component: CampaignView,
+    layout: "/admin",
+    isNotAvailable: true,
+  },
+  {
+    path: "/campaign-edit/:id",
+    name: "Edit Campaign",
+    component: CampaignEdit,
+    layout: "/admin",
+    isNotAvailable: true,
   },
   {
     path: "/customermanagement",

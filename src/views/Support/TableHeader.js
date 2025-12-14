@@ -74,7 +74,7 @@ const styles = {
     borderBottom: "1px solid #ccc",
     width: "100%",
     height: "50px",
-    backgroundColor: "White",
+    backgroundColor: "rgb(248, 250, 252)",
     borderBlockEnd: "none",
   },
   container2: {

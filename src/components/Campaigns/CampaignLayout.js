@@ -15,6 +15,7 @@ const CampaignLayout = ({
   onBack,
   totalSteps = 5,
   tabs = [], // 👈 now accepts custom tabs from props
+  isEditMode = false, // 👈 NEW: flag to determine if editing
 }) => {
   // ✅ Use custom tab labels if provided, otherwise default
   const finalTabs = tabs.length > 0 ? tabs : defaultTabs.slice(0, totalSteps);
@@ -23,44 +24,63 @@ const CampaignLayout = ({
 
   const getButtonText = () => {
     if (totalSteps === 3 && isLastStep) return "Contact Admin to Start";
-    if (isLastStep) return "Launch Campaign";
+    if (isLastStep) return isEditMode ? "Update Campaign" : "Launch Campaign";
     return "Next";
   };
 
   return (
     <div
       className="font-open min-vh-100 d-flex flex-column"
-      style={{ background: "#F3F7FC" }}
+      style={{ background: isEditMode ? "#F8FAFB" : "#F3F7FC" }}
     >
       {/* === Header === */}
-      <div
-        className="container-fluid py-3 px-4 d-flex justify-content-between align-items-center"
-        style={{ background: "white", borderBottom: "1px solid #E5E7EB" }}
-      >
-        <button
-          className="d-flex align-items-center p-0 bg-transparent border-0 fw-semibold"
-          style={{ fontSize: "16px", color: "#000", cursor: "pointer" }}
-          onClick={onBack}
+      {!isEditMode && (
+        <div
+          className="container-fluid py-3 px-4 d-flex justify-content-between align-items-center"
+          style={{ background: "white", borderBottom: "1px solid #E5E7EB" }}
         >
-          <ArrowLeft size={18} className="me-2" /> Go Back
-        </button>
+          <button
+            className="d-flex align-items-center p-0 bg-transparent border-0 fw-semibold"
+            style={{ fontSize: "16px", color: "#000", cursor: "pointer" }}
+            onClick={onBack}
+          >
+            <ArrowLeft size={18} className="me-2" /> Go Back
+          </button>
 
-        <p className="m-0" style={{ fontSize: "15px", color: "#6B7280" }}>
-          Promotions &gt;{" "}
-          <span className="fw-semibold text-dark">Add Campaign</span>
-        </p>
-      </div>
+          <p className="m-0" style={{ fontSize: "15px", color: "#6B7280" }}>
+            Promotions &gt;{" "}
+            <span className="fw-semibold text-dark">Add Campaign</span>
+          </p>
+        </div>
+      )}
 
       {/* === Main Content === */}
       <div className="w-100 d-flex justify-content-center mt-4">
-        <div style={{ width: "85%", maxWidth: "1650px" }}>
+        <div style={{ width: isEditMode ? "100%" : "85%", maxWidth: isEditMode ? "none" : "1650px", padding: isEditMode ? "0" : "0 15px" }}>
           {/* === Title + Action Button === */}
           <div className="d-flex justify-content-between align-items-center mb-4 px-1 flex-wrap gap-3">
             <h1 className="fw-semibold text-dark m-0" style={{ fontSize: "22px" }}>
-              Create Campaign
+              {isEditMode ? "Edit Campaign" : "Create Campaign"}
             </h1>
 
-            <div className="ms-auto">
+            <div className="ms-auto d-flex gap-2">
+              {isEditMode && (
+                <button
+                  className="btn"
+                  style={{
+                    background: "#F3F4F6",
+                    color: "#374151",
+                    fontSize: "15px",
+                    fontWeight: 600,
+                    padding: "10px 32px",
+                    borderRadius: "8px",
+                    border: "1px solid #E5E7EB",
+                  }}
+                  onClick={onBack}
+                >
+                  Back
+                </button>
+              )}
               <button
                 className="btn border-0"
                 style={{
@@ -68,8 +88,8 @@ const CampaignLayout = ({
                   color: "black",
                   fontSize: "15px",
                   fontWeight: 600,
-                  padding: "8px 28px",
-                  borderRadius: "10px",
+                  padding: "10px 32px",
+                  borderRadius: "8px",
                 }}
                 onClick={onNext}
               >
@@ -93,7 +113,7 @@ const CampaignLayout = ({
         key={i}
         className="flex-fill text-center py-2"
         style={{
-          fontSize: "14px",
+          fontSize: "13px",
           fontWeight: isActive || isCompleted ? "600" : "400",
           color: isActive || isCompleted ? "black" : "#6B7280",
           border: "none",

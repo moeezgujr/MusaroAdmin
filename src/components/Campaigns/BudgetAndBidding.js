@@ -1,12 +1,33 @@
 import React, { useState, useEffect } from "react";
 import { Row, Col, Form, InputGroup } from "react-bootstrap";
 
-const BudgetAndBidding = ({ onDataChange }) => {
-  const [budgetType, setBudgetType] = useState("Daily Budget");
-  const [amount, setAmount] = useState(50); // numeric 0-100
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [strategy, setStrategy] = useState("Maximize Clicks");
+const BudgetAndBidding = ({ onDataChange, formData = {} }) => {
+  const [budgetType, setBudgetType] = useState(formData.budgetType || "DAILY_BUDGET");
+  const [amount, setAmount] = useState(formData.amount || 50); // numeric 0-100
+  const [startDate, setStartDate] = useState(formData.startDate || "");
+  const [endDate, setEndDate] = useState(formData.endDate || "");
+  const [strategy, setStrategy] = useState(formData.strategy || "MAXIMIZE_CLICKS");
+
+  // ✅ Update state when formData changes (for edit mode)
+  useEffect(() => {
+    if (formData.budgetType) setBudgetType(formData.budgetType);
+    if (formData.amount !== undefined) setAmount(formData.amount);
+    if (formData.startDate) {
+      // Format date for input (YYYY-MM-DD)
+      const start = formData.startDate.includes('T') 
+        ? formData.startDate.split('T')[0] 
+        : formData.startDate;
+      setStartDate(start);
+    }
+    if (formData.endDate) {
+      // Format date for input (YYYY-MM-DD)
+      const end = formData.endDate.includes('T') 
+        ? formData.endDate.split('T')[0] 
+        : formData.endDate;
+      setEndDate(end);
+    }
+    if (formData.strategy) setStrategy(formData.strategy);
+  }, [formData]);
 
   const handleAmountChange = (val) => {
     const n = Number(val);
@@ -45,7 +66,7 @@ const BudgetAndBidding = ({ onDataChange }) => {
 
   // Safe total budget calculation
   const totalBudget =
-    budgetType === "Daily Budget" ? amount * (totalDays || 1) : amount;
+    budgetType === "DAILY_BUDGET" ? amount * (totalDays || 1) : amount;
 
   return (
     <div className="container-fluid py-4">
@@ -62,8 +83,8 @@ const BudgetAndBidding = ({ onDataChange }) => {
                 onChange={(e) => setBudgetType(e.target.value)}
                 style={{ fontSize: "0.85rem" }}
               >
-                <option>Daily Budget</option>
-                <option>Total Budget</option>
+                <option value="DAILY_BUDGET">Daily Budget</option>
+                <option value="TOTAL_BUDGET">Total Budget</option>
               </Form.Select>
             </Form.Group>
 
@@ -147,37 +168,41 @@ const BudgetAndBidding = ({ onDataChange }) => {
           {/* Bidding Strategy */}
           <div className="bg-white p-4 rounded-4 shadow-sm">
             <h5 className="fw-bold mb-3">Bidding Strategy</h5>
-            {["Maximize Clicks", "Maximize Conversions", "Manual CPC"].map((opt) => (
+            {[
+              { value: "MAXIMIZE_CLICKS", label: "Maximize Clicks" },
+              { value: "MAXIMIZE_CONVERSIONS", label: "Maximize Conversions" },
+              { value: "MANUAL_CPC", label: "Manual CPC" }
+            ].map((opt) => (
               <div
-                key={opt}
+                key={opt.value}
                 className="d-flex justify-content-between align-items-center small border rounded-3 px-3 py-2 mb-2"
                 style={{
                   cursor: "pointer",
-                  background: strategy === opt ? "rgba(203,166,64,0.1)" : "transparent",
-                  borderColor: strategy === opt ? "#CBA640" : "#dee2e6",
+                  background: strategy === opt.value ? "rgba(203,166,64,0.1)" : "transparent",
+                  borderColor: strategy === opt.value ? "#CBA640" : "#dee2e6",
                 }}
-                onClick={() => setStrategy(opt)}
+                onClick={() => setStrategy(opt.value)}
               >
-                <span>{opt}</span>
+                <span>{opt.label}</span>
                 <div
                   style={{
                     width: 18,
                     height: 18,
                     borderRadius: "50%",
-                    border: `2px solid ${strategy === opt ? "#CBA640" : "#dee2e6"}`,
-                    backgroundColor: strategy === opt ? "#CBA640" : "transparent",
+                    border: `2px solid ${strategy === opt.value ? "#CBA640" : "#dee2e6"}`,
+                    backgroundColor: strategy === opt.value ? "#CBA640" : "transparent",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
                 >
-                  {strategy === opt && (
+                  {strategy === opt.value && (
                     <div
                       style={{
                         width: 8,
                         height: 8,
                         borderRadius: "50%",
-                        backgroundColor: "white",
+                        backgroundColor: "rgb(248, 250, 252)",
                       }}
                     />
                   )}
@@ -237,7 +262,7 @@ const BudgetAndBidding = ({ onDataChange }) => {
             <div className="d-flex justify-content-between small mb-1">
               <span>Daily Budget</span>
               <span className="fw-semibold">
-                SAR {budgetType === "Daily Budget" ? amount : Math.round(totalBudget / (totalDays || 1))}
+                SAR {budgetType === "DAILY_BUDGET" ? amount : Math.round(totalBudget / (totalDays || 1))}
               </span>
             </div>
             <div className="d-flex justify-content-between small mb-1">

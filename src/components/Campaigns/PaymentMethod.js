@@ -11,6 +11,13 @@ import payapple from "../../assets/img/payapple.png";
 const PaymentMethod = ({ formData, onDataChange }) => {
   const [selectedMethod, setSelectedMethod] = useState(formData.step5 || "");
 
+  // ✅ Update state when formData changes (for edit mode) - Only on mount
+  useEffect(() => {
+    if (formData.step5) {
+      setSelectedMethod(formData.step5);
+    }
+  }, []);
+
   const paymentOptions = [
     { id: "mada", label: "Mada", logo: mada },
     { id: "stcpay", label: "STC Pay", logo: stc },
@@ -21,8 +28,8 @@ const PaymentMethod = ({ formData, onDataChange }) => {
 
   // Update parent formData whenever payment method changes
   useEffect(() => {
-    onDataChange && onDataChange(selectedMethod);
-  }, [selectedMethod]);
+    onDataChange && onDataChange({ paymentMethod: selectedMethod });
+  }, [selectedMethod, onDataChange]);
 
   return (
     <div className="container-fluid py-4" style={{ background: "#F3F7FC", minHeight: "90vh" }}>
@@ -73,11 +80,11 @@ const PaymentMethod = ({ formData, onDataChange }) => {
 
   {/* Map through form data and show values dynamically */}
   {[
-    ["Format of ad", formData.step1?.selectedFormat || "-"],
+    ["Format of Ad", formData.step1?.selectedFormat?.replace(/_/g, ' ') || "-"],
     ["Campaign Name", formData.step1?.campaignName || "-"],
-    ["Goal", formData.step1?.campaignGoal || "-"],
-    ["Bidding Strategy", formData.step3?.strategy || "-"],
-    ["Budget Type", formData.step3?.budgetType || "-"],
+    ["Goal", formData.step1?.campaignGoal?.replace(/_/g, ' ') || "-"],
+    ["Bidding Strategy", formData.step3?.strategy?.replace(/_/g, ' ') || "-"],
+    ["Budget Type", formData.step3?.budgetType?.replace(/_/g, ' ') || "-"],
     ["Duration", formData.step3?.totalDays ? `${formData.step3.totalDays} Days` : "-"],
   ].map(([label, value], i) => (
     <div key={i} className="d-flex justify-content-between mb-2" style={{ fontSize: "0.95rem" }}>

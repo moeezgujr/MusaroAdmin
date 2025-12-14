@@ -12,7 +12,6 @@ const Header = ({
   icon
 }) => {
   return (
-    
     <div style={styles.container}>
       <div className="dashboard-title">{title}</div>
       <div style={styles.container2}>
@@ -65,7 +64,7 @@ const styles = {
     borderBottom: "1px solid #ccc",
     width: "100%",
     height: "50px",
-    backgroundColor: "White",
+    backgroundColor: "rgb(248, 250, 252)",
     borderBlockEnd: "none",
   },
   container2: {

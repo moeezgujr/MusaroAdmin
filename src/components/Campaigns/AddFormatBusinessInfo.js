@@ -5,21 +5,31 @@ const AddFormatBusinessInfo = ({
   defaultFormat = "full-reel",
   onSelectType,
   onDataChange, // ✅ new prop to send form data to parent
+  initialData = {}, // ✅ NEW: accept initial data for editing
 }) => {
-  const [selected, setSelected] = useState(defaultFormat);
-  const [businessName, setBusinessName] = useState("");
-  const [campaignName, setCampaignName] = useState("");
-  const [campaignType, setCampaignType] = useState("");
-  const [campaignGoal, setCampaignGoal] = useState("");
+  const [selected, setSelected] = useState(initialData.selectedFormat || defaultFormat);
+  const [businessName, setBusinessName] = useState(initialData.businessName || "");
+  const [campaignName, setCampaignName] = useState(initialData.campaignName || "");
+  const [campaignType, setCampaignType] = useState(initialData.campaignType || "");
+  const [campaignGoal, setCampaignGoal] = useState(initialData.campaignGoal || "");
+
+  // ✅ Update state when initialData changes (for edit mode)
+  useEffect(() => {
+    if (initialData.selectedFormat) setSelected(initialData.selectedFormat);
+    if (initialData.businessName) setBusinessName(initialData.businessName);
+    if (initialData.campaignName) setCampaignName(initialData.campaignName);
+    if (initialData.campaignType) setCampaignType(initialData.campaignType);
+    if (initialData.campaignGoal) setCampaignGoal(initialData.campaignGoal);
+  }, [initialData]);
 
   const adFormatOptions = [
-    { id: "reel-overlay", title: "Reel Overlay Ad", desc: "Service providers own reel" },
-    { id: "full-reel", title: "Full Reel Ad", desc: "Traders Ecommerce Product" },
-    { id: "product-in-reel", title: "Product In Reel", desc: "Service Provider promoting products" },
+    { id: "REEL_OVERLAY", title: "Reel Overlay Ad", desc: "Service providers own reel" },
+    { id: "FULL_REEL", title: "Full Reel Ad", desc: "Traders Ecommerce Product" },
+    { id: "PRODUCT_IN_REEL", title: "Product In Reel", desc: "Service Provider promoting products" },
   ];
 
-  const campaignTypes = ["Search", "Display", "Video"];
-  const goals = ["Sales", "Leads", "Website Traffic", "Brand Awareness"];
+  const campaignTypes = ["SEARCH", "DISPLAY", "VIDEO"];
+  const goals = ["SALES", "LEADS", "WEBSITE_TRAFFIC", "BRAND_AWARENESS"];
 
   // 🔹 Handle Ad format change
   const handleSelectFormat = (id) => {
@@ -138,6 +148,7 @@ const AddFormatBusinessInfo = ({
                   key={label}
                   className="d-flex align-items-center gap-2"
                   style={{ cursor: "pointer" }}
+                  onClick={() => setCampaignType(label)}
                 >
                   <span
                     className="rounded-circle d-flex justify-content-center align-items-center"
@@ -147,7 +158,6 @@ const AddFormatBusinessInfo = ({
                       border: `1px solid ${campaignType === label ? "#D5AE51" : "#111"}`,
                       borderRadius: "50%",
                     }}
-                    onClick={() => setCampaignType(label)}
                   >
                     {campaignType === label && (
                       <span
@@ -161,7 +171,8 @@ const AddFormatBusinessInfo = ({
                     )}
                   </span>
                   <span style={{ color: "#111", fontSize: "13px" }}>
-                    {label.toLowerCase()}
+                    {label.replace(/_/g, ' ').charAt(0).toUpperCase() +
+                      label.replace(/_/g, ' ').slice(1).toLowerCase()}
                   </span>
                 </label>
               ))}
@@ -171,7 +182,7 @@ const AddFormatBusinessInfo = ({
             <p className="small fw-semibold mb-3">Select Goal</p>
             <div className="d-flex flex-wrap gap-3 small">
               {goals.map((goal) => (
-                <label key={goal} className="d-flex align-items-center gap-2" style={{ cursor: "pointer" }}>
+                <label key={goal} className="d-flex align-items-center gap-2" style={{ cursor: "pointer" }} onClick={() => setCampaignGoal(goal)}>
                   <span
                     className="rounded-circle d-flex justify-content-center align-items-center"
                     style={{
@@ -180,7 +191,6 @@ const AddFormatBusinessInfo = ({
                       border: `1px solid ${campaignGoal === goal ? "#D5AE51" : "#1E293B"}`,
                       borderRadius: "50%",
                     }}
-                    onClick={() => setCampaignGoal(goal)}
                   >
                     {campaignGoal === goal && (
                       <span
@@ -194,7 +204,8 @@ const AddFormatBusinessInfo = ({
                     )}
                   </span>
                   <span style={{ color: "#1E293B", fontSize: "13px" }}>
-                    {goal.toLowerCase()}
+                    {goal.replace(/_/g, ' ').charAt(0).toUpperCase() +
+                      goal.replace(/_/g, ' ').slice(1).toLowerCase()}
                   </span>
                 </label>
               ))}

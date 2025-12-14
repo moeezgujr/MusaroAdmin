@@ -1,42 +1,53 @@
 .ticket-table {
   width: 100%;
-  border-collapse: collapse;
-  border-radius: 20px;
-  box-shadow: 0px 2px 1px rgba(16, 24, 40, 0.05);
-
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #E5E7EB;
+  background-color: white;
 }
 
 .ticket-table th,
 .ticket-table td {
-  border-bottom: 1px solid #ddd;
-  padding: 8px;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 16px 20px;
   text-align: left;
-  height: 60px;
 }
 
 .ticket-table th {
-  background-color: #f2f2f2;
+  background-color: #F9FAFB;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6B7280;
+  border-bottom: 2px solid #E5E7EB;
 }
 
-.ticket-table tr:nth-child(even) {
-  /* background-color: #f2f2f2; */
+.ticket-table tbody tr {
+  transition: all 0.2s ease;
 }
 
-.ticket-table tr:hover {
-  background-color: #ddd;
+.ticket-table tbody tr:hover {
+  background-color: #F9FAFB;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-table tbody tr:last-child td {
+  border-bottom: none;
 }
 .cancel-subscription-text {
-  width: 1112px;
-  height: 27px;
+  max-width: 100%;
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 700;
-  font-size: 20px;
-  line-height: 27px;
+  font-size: 18px;
+  line-height: 1.5;
   color: #101828;
-  flex: none;
-  order: 0;
-  flex-grow: 1;
+  flex: 1;
   margin-left: 15px;
 }
 .container {
@@ -45,7 +56,9 @@
   align-items: center;
   padding: 10px;
   margin: 0;
-  min-width: 1220px  !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 
@@ -76,30 +89,22 @@
 }
 
 .revenue-button {
-  /* Button */
-
-  /* Auto layout */
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  padding: 12px;
-  gap: 4px;
-
+  padding: 10px 16px;
+  gap: 8px;
   height: 40px;
-
-  background: #fafafa;
-  /* sh */
-  box-shadow: 0px 2px 1px rgba(16, 24, 40, 0.05);
-  border-radius: 10px;
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
   margin-left: 10px;
-  border: none;
-  box-shadow: #101828;
 }
 /* .revenue-button {
   border: 1px solid transparent;
@@ -113,12 +118,15 @@
 } */
 
 .revenue-button:hover {
-  background-color: #e2e6ea;
-  border-color: #dae0e5;
+  background-color: #F9FAFB;
+  border-color: #D1D5DB;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .revenue-button.active {
-  border: 2px solid var(--Primary-600, #9D7F2B);
-  background: rgb(255, 251, 235);
-  ;
+  border: 2px solid #D4A756;
+  background: #FFFBEB;
+  color: #D4A756;
+  font-weight: 600;
 }

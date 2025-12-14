@@ -1,0 +1,362 @@
+/* Global Responsive Styles */
+
+/* Base adjustments */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Sidebar Base Styles */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  z-index: 1;
+  background: white;
+}
+
+.sidebar-background {
+  position: absolute;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  display: block;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center center;
+}
+
+.sidebar .sidebar-wrapper {
+  position: relative;
+  z-index: 4;
+}
+
+/* Sidebar Responsive */
+@media (max-width: 991px) {
+  .sidebar {
+    position: fixed !important;
+    left: -260px !important;
+    transition: left 0.3s ease !important;
+    z-index: 1031 !important;
+  }
+
+  .nav-open .sidebar {
+    left: 0 !important;
+  }
+
+  .main-panel {
+    width: 100% !important;
+    float: none !important;
+    margin-left: 0 !important;
+  }
+  
+  .wrapper {
+    display: block !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px !important;
+  }
+
+  .sidebar img._logo,
+  .sidebar .logo-img img {
+    max-width: 150px;
+  }
+
+  .sidebar .nav-link {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .sidebar .sidebar-nav-text {
+    font-size: 13px !important;
+  }
+}
+
+/* Main Panel Responsive */
+@media (max-width: 991px) {
+  .main-panel {
+    padding-left: 0 !important;
+  }
+
+  .main-panel .content {
+    padding: 15px 10px !important;
+  }
+}
+
+/* Navbar Responsive */
+@media (max-width: 768px) {
+  .navbar-brand h3 {
+    font-size: 18px !important;
+  }
+
+  .navbar-brand p {
+    font-size: 12px !important;
+  }
+
+  .navbar .btn {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+}
+
+/* Cards Responsive */
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 15px;
+  }
+
+  .card-body {
+    padding: 15px !important;
+  }
+
+  .container-fluid {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+/* Form Responsive */
+@media (max-width: 768px) {
+  .form-control,
+  .workshop-input {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .col,
+  [class*="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* Tables Responsive */
+@media (max-width: 991px) {
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  td {
+    display: block;
+    text-align: right;
+    padding: 8px;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: bold;
+    text-align: left;
+  }
+}
+
+/* Dashboard Cards Responsive */
+@media (max-width: 576px) {
+  .dashboard-card,
+  .card {
+    margin-bottom: 10px !important;
+  }
+
+  h1, h2, h3 {
+    font-size: 1.5rem !important;
+  }
+
+  h4 {
+    font-size: 1.2rem !important;
+  }
+
+  h5 {
+    font-size: 1rem !important;
+  }
+}
+
+/* Button Responsive */
+@media (max-width: 576px) {
+  .btn {
+    font-size: 13px !important;
+    padding: 8px 16px !important;
+  }
+
+  .btn-block {
+    width: 100%;
+    display: block;
+  }
+}
+
+/* Grid System Fixes */
+@media (max-width: 768px) {
+  .d-flex {
+    flex-wrap: wrap;
+  }
+
+  .ml-3, .mr-3, .mx-3 {
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+
+  .ml-4, .mr-4, .mx-4 {
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+
+  .p-4 {
+    padding: 1rem !important;
+  }
+}
+
+/* Login Page Responsive */
+@media (max-width: 768px) {
+  .login-wrapper .login-container {
+    padding: 20px !important;
+  }
+
+  .login-wrapper .image-section {
+    display: none;
+  }
+
+  .loginform {
+    width: 100% !important;
+    padding: 15px !important;
+  }
+
+  .toggle-group {
+    flex-direction: column;
+  }
+
+  .account-toggle-btn {
+    width: 100% !important;
+    margin-bottom: 8px;
+  }
+}
+
+/* Settings Page Responsive */
+@media (max-width: 768px) {
+  .settings-container {
+    padding: 10px !important;
+  }
+
+  .settings-card {
+    padding: 15px !important;
+  }
+}
+
+/* TraderDashboard Responsive */
+@media (max-width: 576px) {
+  .trader-dashboard .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* Modal Responsive */
+@media (max-width: 576px) {
+  .modal-dialog {
+    margin: 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  .modal-content {
+    border-radius: 8px;
+  }
+}
+
+/* Header/Navbar Mobile Fix */
+@media (max-width: 991px) {
+  .navbar {
+    height: auto !important;
+    min-height: 60px;
+  }
+
+  .navbar .container-fluid {
+    flex-wrap: wrap;
+  }
+
+  .navbar-brand {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* Prevent horizontal scroll */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.wrapper {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Image responsiveness */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Utility classes */
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+}
+
+/* Fix for absolute positioned elements */
+@media (max-width: 768px) {
+  [style*="position: absolute"] {
+    position: relative !important;
+  }
+}
+
+/* Flex container fixes */
+@media (max-width: 768px) {
+  .d-flex.flex-row {
+    flex-direction: column;
+  }
+}

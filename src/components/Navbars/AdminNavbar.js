@@ -43,15 +43,18 @@ function Header() {
     }
     return "Brand";
   };
-  const name = JSON.parse(localStorage.getItem("userData")).data.user.name || 'Faris';
+
+  const userData = JSON.parse(localStorage.getItem("userData") || "{}");
+  const name = userData?.data?.user?.name || 'Faris';
+  const accountType = userData?.accountType || "admin";
 
   const logout = () => {
     localStorage.removeItem("userData");
   };
   return (
-    <Navbar bg="white" expand="lg" style={{ height: "12%" }} className="">
-      <Container fluid>
-        <div className="d-flex justify-content-center align-items-center ml-2 ml-lg-0">
+    <Navbar bg="white" expand="lg" style={{ height: "16%" }} className="">
+      <Container fluid style={{ maxWidth: "100%", padding: "0 15px" }}>
+        <div className="d-flex justify-content-center align-items-center ml-2 ml-lg-0" style={{ flex: "1 1 auto", minWidth: 0 }}>
           <Button
             variant="dark"
             className="d-lg-none btn-fill d-flex justify-content-center align-items-center rounded-circle p-2"
@@ -63,12 +66,15 @@ function Header() {
             href="#home"
             onClick={(e) => e.preventDefault()}
             className="mr-2"
+            style={{ minWidth: 0, flex: "1 1 auto" }}
           >
-            <div className="d-flex mt-4">
-              <img src={iconsun} height={30} className="mt-4 mr-3" />
-              <div className="mb-4">
-                <h3 className="userintrotext">Welcome back, {name}</h3>
-                <p>Hope you are having good day</p>
+            <div className="d-flex mt-4" style={{ minWidth: 0 }}>
+              {/* <img src={iconsun} height={30} className="mt-4 mr-3" /> */}
+              <div className="mb-4" style={{ minWidth: 0, overflow: "hidden" }}>
+                <h3 className="userintrotext ms-4" style={{ fontSize: "clamp(16px, 4vw, 24px)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Campaign Dashboard</h3>
+                <p className="ms-4" style={{ fontSize: "clamp(12px, 2.5vw, 14px)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: 0 }}>Monitor and manage your compaings</p>
+                {/* <h3 className="userintrotext">Welcome back, {name}</h3> */}
+                {/* <p>Hope you are having good day</p> */}
               </div>
             </div>
           </Navbar.Brand>
@@ -79,22 +85,25 @@ function Header() {
           <span className="navbar-toggler-bar burger-lines"></span>
         </Navbar.Toggle>
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ml-auto" navbar>
-            {/* <Nav.Item>
-              <Nav.Link
-                className="m-0"
-                href="#pablo"
-                onClick={(e) => e.preventDefault()}
-              >
-                <span className="no-icon">Account</span>
-              </Nav.Link>
-            </Nav.Item> */}
+          <Nav className="ms-auto" navbar style={{ flexShrink: 0 }}>
+            {accountType === "trader" && (
+              <Nav.Item>
+                <Button
+                  className="addaccountBtn"
+                  onClick={() => window.location.href = '/campaignmain'}
+                  style={{
+                    padding: "8px 16px",
+                    fontSize: "14px",
+                    fontWeight: "500",
+                    borderRadius: "8px",
+                    whiteSpace: "nowrap"
+                  }}
+                >
+                  Create Campaign
+                </Button>
 
-            <Nav.Item>
-              <Nav.Link className="m-0" href="/" onClick={(e) => logout()}>
-                <span className="no-icon">Log out</span>
-              </Nav.Link>
-            </Nav.Item>
+              </Nav.Item>
+            )}
           </Nav>
         </Navbar.Collapse>
       </Container>

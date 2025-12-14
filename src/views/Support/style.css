@@ -90,37 +90,27 @@ code {
 }
 
 .nodatafoundtext {
-  /* Text */
-
-  width: 388px;
-  height: 24px;
-
+  max-width: 388px;
+  width: 100%;
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
-  /* identical to box height, or 150% */
   text-align: center;
-
   color: #1e293b;
-
-  /* Inside auto layout */
   flex: none;
   order: 0;
   align-self: stretch;
   flex-grow: 0;
 }
-.nodatafoundtextindetail{
-    /* Supporting text */
-
-width: 388px;
-height: 20px;
-
-font-family: 'Open Sans';
-font-style: normal;
-font-weight: 400;
-font-size: 14px;
+.nodatafoundtextindetail {
+  max-width: 388px;
+  width: 100%;
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
 line-height: 20px;
 /* identical to box height, or 143% */
 text-align: center;

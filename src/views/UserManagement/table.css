@@ -1,94 +1,140 @@
 #customers {
-  font-family: Arial, Helvetica, sans-serif;
-  /* border-collapse: collapse; */
+  font-family: 'Open Sans', sans-serif;
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
-  border: 1px solid #ddd;
-  margin: 10px;
-  border-radius: 8px; /* Add border-radius here */
+  max-width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  table-layout: auto;
 }
 
 #customers td,
 #customers th {
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  padding: 8px;
+  padding: 12px 15px;
+  border-bottom: 1px solid #E5E7EB;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #customers th {
-  border-left: none;
-  border-right: none;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  background-color: #F9FAFB;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6B7280;
   text-align: left;
-  color: black;
-  background-color: #f8fafc;
+  border-bottom: 2px solid #E5E7EB;
 }
 
-#customers tr:nth-child(even) {
-  /* background-color: #f2f2f2; */
+#customers tbody tr {
+  transition: all 0.2s ease;
 }
 
-#customers tr:hover {
-  background-color: #ddd;
+#customers tbody tr:hover {
+  background-color: #F9FAFB;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#customers tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .pagination {
   display: flex;
-  justify-content: right;
-  margin: 10px;
-  float: right;
-  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20px;
+  gap: 8px;
 }
-.pagination button {
-  background: #ffffff;
-  color: black;
-  padding: 10px 20px;
+
+.pagination button,
+.pagination-btn {
+  background: white;
+  color: #374151;
+  padding: 8px 14px;
   cursor: pointer;
-  border: 1px solid #ddd;
-}
-.table_text {
-  font-family: sans-serif;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
   font-size: 14px;
-  font-weight: 100;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 40px;
+}
+
+.pagination button:hover:not(:disabled),
+.pagination-btn:hover:not(:disabled) {
+  background-color: #F9FAFB;
+  border-color: #D1D5DB;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pagination button.active,
+.pagination-btn.active {
+  background-color: #D4A756;
+  color: white;
+  border-color: #D4A756;
+  box-shadow: 0 2px 4px rgba(212, 167, 86, 0.3);
+}
+
+.pagination button:disabled,
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #F3F4F6;
+}
+
+.pagination-container {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.table_text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #374151;
+  line-height: 1.5;
 }
 
 .role_td {
-  background-color: #ecfdf3;
-  color: #027a48;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border-radius: 40px;
+  background-color: #ECFDF3;
+  color: #027A48;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 16px;
   width: fit-content;
-  padding: 5px;
+  padding: 4px 12px;
+  display: inline-block;
 }
+
 .subsrctiption_status {
-  color: #b54708;
-  background-color: #fffaeb;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border-radius: 40px;
+  color: #B54708;
+  background-color: #FFFAEB;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 16px;
   width: fit-content;
-  padding: 5px;
+  padding: 4px 12px;
+  display: inline-block;
 }
-.ltr{
+
+.ltr {
   direction: ltr !important;
 }
-.pagination button.active {
-  background-color: #ddd;
-}
-.customer_metric_text {
-  width: auto;
-  padding-left: 10px;
 
-  height: 20px;
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 400;
+.customer_metric_text {
+  font-family: "Open Sans", sans-serif;
   font-size: 14px;
-  line-height: 20px;
-  color: #475467;
-}
-.pagination button:hover:not(.active) {
-  background-color: #ddd;
-  color: black;
+  font-weight: 400;
+  color: #6B7280;
+  line-height: 1.5;
 }

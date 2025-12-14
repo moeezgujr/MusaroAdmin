@@ -86,8 +86,9 @@
   padding: 0px;
   gap: 24px;
 
-  width: 609px;
-  height: 378px;
+  width: 100%;
+  max-width: 609px;
+  min-height: 378px;
 
   /* Inside auto layout */
   flex: none;
@@ -96,7 +97,7 @@
 }
 .image-viewer-container {
   width: 100%;
-  background-color: white;
+  background-color: rgb(248, 250, 252);
   display: flex;
   justify-content: center;
   align-items: center;

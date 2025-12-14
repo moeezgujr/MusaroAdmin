@@ -85,134 +85,171 @@ const Setting = ({ goBack }) => {
   }, []);
 
   return (
-    <>
+    <Container fluid style={{ padding: '0', background: 'rgb(248, 250, 252)', minHeight: '100vh' }}>
       <Header
         btntext={"Save Changes"}
-        // secondarybtn={"Cancel"}
         isSearchHide
         title={"Settings & Integration"}
         onAddAccount={(e) => handleSubmit(e)}
-        onSecondarybtnCallback={(e) => {
-          // handleCancel();
-        }}
+        onSecondarybtnCallback={(e) => {}}
       />
-      <p className="ml-3 mt-2">Personal Info</p>
-      <Row className="mt-1 ml-1">
-        <div
-          style={{
-            background: "#F8FAFC",
-            height: "220px",
-            borderRadius: "10px",
-          }}
-        >
-          <div
-            className="d-flex mt-3"
-            style={{ width: "100%", marginLeft: "20px", marginRight: "20px" }}
-          >
-            <div>
-              <label htmlFor="fname">First Name:</label>
-              <input
-                type="text"
-                className="workshop-input"
-                id="fname"
-                placeholder="Enter First Name"
-                value={fname}
-                onChange={handleFnameChange}
-              />
-            </div>
-            <div className="ml-3">
-              <label htmlFor="lname">Last Name:</label>
-              <input
-                type="text"
-                className="workshop-input"
-                id="lname"
-                placeholder="Enter Last Name"
-                value={lname}
-                onChange={handleLnameChange}
-              />
-            </div>
-          </div>
-
-          <div
-            className="d-flex mt-3"
-            style={{ width: "100%", marginLeft: "20px", marginRight: "20px" }}
-          >
-            <div>
-              <label htmlFor="username">User Name:</label>
-              <input
-                style={{ width: "1195px" }}
-                type="text"
-                className="workshop-input"
-                id="username"
-                placeholder="Enter UserName"
-                value={username}
-                onChange={handleusernameChange}
-              />
-            </div>
-          </div>
-        </div>
-      </Row>
-
-      <p className="ml-3 mt-2">Change Password</p>
-      <Row className="mt-1 ml-1">
-        <div
-          style={{
-            background: "#F8FAFC",
-            height: "300px",
-            borderRadius: "10px",
-          }}
-        >
-          <div
-            className="d-flex mt-3"
-            style={{ width: "100%", marginLeft: "20px", marginRight: "20px" }}
-          >
-            <div>
-              <label htmlFor="oldPassword">Old Password:</label>
-              <input
-                type="password"
-                className="workshop-input"
-                id="oldPassword"
-                placeholder="Enter your old password"
-                value={oldPassword}
-                onChange={handleOldPasswordChange}
-              />
-            </div>
-          </div>
-          <div
-            className="d-flex mt-3"
-            style={{ width: "100%", marginLeft: "20px", marginRight: "20px" }}
-          >
-            <div>
-              <label htmlFor="newPassword">New Password:</label>
-              <input
-                type="password"
-                className="workshop-input"
-                id="newPassword"
-                placeholder="Enter new password"
-                value={newPassword}
-                onChange={handleNewPasswordChange}
-              />
-            </div>
-          </div>
-          <div
-            className="d-flex mt-3"
-            style={{ width: "100%", marginLeft: "20px", marginRight: "20px" }}
-          >
-            <div>
-              <label htmlFor="confirmNewPassword">Confirm New Password:</label>
-              <input
-                type="password"
-                className="workshop-input"
-                id="confirmNewPassword"
-                placeholder="Confirm new password"
-                value={confirmNewPassword}
-                onChange={handleConfirmNewPasswordChange}
-              />
-            </div>
+      
+      <div style={{ padding: '24px' }}>
+        {/* Personal Info Section */}
+        <div style={{ marginBottom: '32px' }}>
+          <h5 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '16px', color: '#1a1a1a' }}>
+            Personal Info
+          </h5>
+          <div style={{
+            background: '#fff',
+            borderRadius: '12px',
+            padding: '24px',
+            border: '1px solid #e7e7e7',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+          }}>
+            <Row>
+              <Col md={6} className="mb-3">
+                <Form.Group>
+                  <Form.Label style={{ fontSize: '14px', fontWeight: '500', color: '#4a5568', marginBottom: '8px' }}>
+                    First Name:
+                  </Form.Label>
+                  <Form.Control
+                    type="text"
+                    placeholder="Enter First Name"
+                    value={fname}
+                    onChange={handleFnameChange}
+                    style={{
+                      borderRadius: '8px',
+                      border: '1px solid #e2e8f0',
+                      padding: '10px 14px',
+                      fontSize: '14px'
+                    }}
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={6} className="mb-3">
+                <Form.Group>
+                  <Form.Label style={{ fontSize: '14px', fontWeight: '500', color: '#4a5568', marginBottom: '8px' }}>
+                    Last Name:
+                  </Form.Label>
+                  <Form.Control
+                    type="text"
+                    placeholder="Enter Last Name"
+                    value={lname}
+                    onChange={handleLnameChange}
+                    style={{
+                      borderRadius: '8px',
+                      border: '1px solid #e2e8f0',
+                      padding: '10px 14px',
+                      fontSize: '14px'
+                    }}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+            <Row>
+              <Col md={12}>
+                <Form.Group>
+                  <Form.Label style={{ fontSize: '14px', fontWeight: '500', color: '#4a5568', marginBottom: '8px' }}>
+                    User Name:
+                  </Form.Label>
+                  <Form.Control
+                    type="text"
+                    placeholder="Enter UserName"
+                    value={username}
+                    onChange={handleusernameChange}
+                    style={{
+                      borderRadius: '8px',
+                      border: '1px solid #e2e8f0',
+                      padding: '10px 14px',
+                      fontSize: '14px'
+                    }}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
           </div>
         </div>
-      </Row>
-    </>
+
+        {/* Change Password Section */}
+        <div>
+          <h5 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '16px', color: '#1a1a1a' }}>
+            Change Password
+          </h5>
+          <div style={{
+            background: '#fff',
+            borderRadius: '12px',
+            padding: '24px',
+            border: '1px solid #e7e7e7',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+          }}>
+            <Row>
+              <Col md={12} className="mb-3">
+                <Form.Group>
+                  <Form.Label style={{ fontSize: '14px', fontWeight: '500', color: '#4a5568', marginBottom: '8px' }}>
+                    Old Password:
+                  </Form.Label>
+                  <Form.Control
+                    type="password"
+                    placeholder="Enter your old password"
+                    value={oldPassword}
+                    onChange={handleOldPasswordChange}
+                    style={{
+                      borderRadius: '8px',
+                      border: '1px solid #e2e8f0',
+                      padding: '10px 14px',
+                      fontSize: '14px'
+                    }}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+            <Row>
+              <Col md={12} className="mb-3">
+                <Form.Group>
+                  <Form.Label style={{ fontSize: '14px', fontWeight: '500', color: '#4a5568', marginBottom: '8px' }}>
+                    New Password:
+                  </Form.Label>
+                  <Form.Control
+                    type="password"
+                    placeholder="Enter new password"
+                    value={newPassword}
+                    onChange={handleNewPasswordChange}
+                    style={{
+                      borderRadius: '8px',
+                      border: '1px solid #e2e8f0',
+                      padding: '10px 14px',
+                      fontSize: '14px'
+                    }}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+            <Row>
+              <Col md={12}>
+                <Form.Group>
+                  <Form.Label style={{ fontSize: '14px', fontWeight: '500', color: '#4a5568', marginBottom: '8px' }}>
+                    Confirm New Password:
+                  </Form.Label>
+                  <Form.Control
+                    type="password"
+                    placeholder="Confirm new password"
+                    value={confirmNewPassword}
+                    onChange={handleConfirmNewPasswordChange}
+                    style={{
+                      borderRadius: '8px',
+                      border: '1px solid #e2e8f0',
+                      padding: '10px 14px',
+                      fontSize: '14px'
+                    }}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </div>
+        </div>
+      </div>
+    </Container>
   );
 };
 

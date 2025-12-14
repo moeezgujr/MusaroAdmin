@@ -16,7 +16,7 @@ const Container = styled.div`
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #f0f0f0;
+  background-color: rgb(248, 250, 252);
 `;
 
 const FullScreenWrapper = styled.div`
@@ -38,7 +38,7 @@ const SliderWrapper = styled.div`
   left: 17%;
   width: 82%;
   height: 80%;
-  background-color: #fff;
+  background-color: rgb(248, 250, 252);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   border-radius: 20px 20px 0 0;
 `;
@@ -417,7 +417,8 @@ const SubscriptionSlider = ({ open, callback, id, data, type }) => {
                 </div>
                 <div
                   style={{
-                    width: "1500px",
+                    maxWidth: "1500px",
+                    width: "100%",
                     marginLeft: "10px",
                     marginRight: "20px",
                     marginTop: "10px",

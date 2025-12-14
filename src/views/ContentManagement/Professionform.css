@@ -15,7 +15,7 @@
 }
 
 .form {
-  background-color: #f9f9f9;
+  background-color: rgb(248, 250, 252);
   padding: 20px;
   border-radius: 5px;
   height: 100vh;
@@ -64,7 +64,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 609px !important;
+  width: 100% !important;
+  max-width: 609px;
   height: 44px;
 
   /* Base/White */
@@ -91,7 +92,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 550px !important;
+  width: 100% !important;
+  max-width: 550px;
   height: 44px;
 
   /* Base/White */
@@ -118,7 +120,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 585px !important;
+  max-width: 585px;
+  width: 100%;
   height: 44px;
   color: black;
   /* Base/White */
@@ -145,7 +148,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 384px !important;
+  max-width: 384px;
+  width: 100%;
   height: 44px;
 
   /* Base/White */
@@ -172,7 +176,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 609px !important;
+  max-width: 609px;
+  width: 100%;
   height: 120px;
 
   /* Base/White */
@@ -199,7 +204,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 550px !important;
+  max-width: 550px;
+  width: 100%;
   height: 120px;
 
   /* Base/White */
@@ -221,7 +227,8 @@
   padding: 8px 12px;
   gap: 8px;
 
-  width: 1190px !important;
+  max-width: 1190px;
+  width: 100%;
   height: 120px;
 
   /* Base/White */
@@ -248,7 +255,8 @@
   padding: 16px 24px;
   gap: 4px;
 
-  width: 609px !important;
+  max-width: 609px;
+  width: 100%;
   height: 126px;
 
   /* Base/White */
@@ -275,7 +283,8 @@
   padding: 16px 24px;
   gap: 4px;
 
-  width: 1117px !important;
+  max-width: 1117px;
+  width: 100%;
   height: 126px;
 
   /* Base/White */
@@ -302,7 +311,8 @@
   padding: 16px 24px;
   gap: 4px;
 
-  width: 1190px !important;
+  max-width: 1190px;
+  width: 100%;
   height: 126px;
 
   /* Base/White */
@@ -318,52 +328,28 @@
   flex-grow: 0;
 }
 .rejectbtn {
-  /* Button */
-
   box-sizing: border-box;
-
-  /* Auto layout */
-  display: flex;
-  flex-direction: row;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 10px 16px;
+  padding: 10px 20px;
   gap: 8px;
-
-  width: 180px;
-  height: 44px;
-
-  /* Base/White */
-  background: #ffffff;
-  border: 1px solid #9d7f2b;
+  background: white;
+  border: 1px solid #E5E7EB;
   border-radius: 8px;
-
-  /* Inside auto layout */
-  flex: none;
-  order: 0;
-  align-self: stretch;
-  flex-grow: 0;
-  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-.rejectbtn {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 16px;
-  gap: 8px;
-  width: 150px;
-  height: 44px;
-  background: #ffffff;
-  border: 1px solid #9d7f2b;
-  border-radius: 8px;
-  flex: none;
-  order: 0;
-  align-self: stretch;
-  flex-grow: 0;
-  color: black;
 
+.rejectbtn:hover {
+  background: #F9FAFB;
+  border-color: #D4A756;
+  color: #D4A756;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .edit-btn {
@@ -409,10 +395,10 @@ flex-grow: 0;
 
 }
 .ql-toolbar.ql-snow{
-  background-color: #ffffff !important;
+  background-color: rgb(248, 250, 252) !important;
 }
 .ql-editor{
-  background-color: #ffffff !important;
+  background-color: rgb(248, 250, 252) !important;
 }
 
 .image-preview-container {

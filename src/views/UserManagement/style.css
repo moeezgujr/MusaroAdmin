@@ -59,87 +59,76 @@ code {
     monospace;
 }
 .search {
-  /* Input */
-
   box-sizing: border-box;
-
-  /* Auto layout */
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 10px 14px;
-  gap: 8px;
-
-  width: 320px;
-  height: 44px;
-
-  /* Base/White */
+  padding: 8px 12px;
+  gap: 6px;
+  width: 100%;
+  max-width: 280px;
+  height: 40px;
   background: #ffffff;
-  /* Gray/300 */
-  border: 1px solid #d0d5dd;
-  /* Shadow/xs */
+  border: 1px solid #E5E7EB;
   box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
   border-radius: 8px;
-
-  /* Inside auto layout */
-  flex: none;
-  order: 1;
-  align-self: stretch;
-  flex-grow: 0;
+  font-size: 14px;
+  color: #374151;
+  transition: all 0.2s ease;
 }
+
+.search:focus {
+  outline: none;
+  border-color: #D4A756;
+  box-shadow: 0 0 0 3px rgba(212, 167, 86, 0.1);
+}
+
 .addaccountBtn {
-  /* Frame 811883 */
+  font-family: 'Open Sans', sans-serif;
   font-weight: 600;
-  /* Auto layout */
-  display: flex;
-  flex-direction: column;
+  font-size: 14px;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 10px 16px;
-  gap: 10px;
-
-  width: 159px;
-  height: 44px;
-
-  background: #cba640;
+  padding: 10px 20px;
+  gap: 8px;
+  background: #CBA640;
   border-radius: 8px;
   border: none;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
 
-  /* Inside auto layout */
-  flex: none;
-  order: 2;
-  flex-grow: 0;
-  color: black;
+.addaccountBtn:hover {
+  background: #B89537;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(203, 166, 64, 0.3);
+}
+
+.addaccountBtn:active {
+  transform: translateY(0);
 }
 
 .nodatafoundtext {
-  /* Text */
-
-  width: 388px;
-  height: 24px;
-
+  max-width: 388px;
+  width: 100%;
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
-  /* identical to box height, or 150% */
   text-align: center;
-
   color: #1e293b;
-
-  /* Inside auto layout */
   flex: none;
   order: 0;
   align-self: stretch;
   flex-grow: 0;
 }
 .nodatafoundtextindetail {
-  /* Supporting text */
-
-  width: 388px;
-  height: 20px;
-
+  max-width: 388px;
+  width: 100%;
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 400;
